@@ -428,7 +428,7 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(240,90,53,.19),transpar
    </div>
   </div></section>
   <section class="fb-section" id="ekip"><div class="fb-wrap"><div class="fb-section-head"><div class="fb-kicker">THE PEOPLE BEHIND STEERING</div><h2>Sunucu sahipleri</h2><p>Steering topluluğunun yönetim ve kurucu ekibi.</p></div>
-   <h3 class="team-subtitle">Yönetim Ekibi</h3><div class="leaders-grid"><article class="leader-card"><div class="leader-avatar">K</div><div><span>YÖNETİM</span><h3>Kritos</h3></div><div class="leader-star">✦</div></article><article class="leader-card"><div class="leader-avatar">P</div><div><span>YÖNETİM</span><h3>Parliament</h3></div><div class="leader-star">✦</div></article><article class="leader-card"><div class="leader-avatar">M</div><div><span>YÖNETİM</span><h3>MUSTAFA42</h3></div><div class="leader-star">✦</div></article><article class="leader-card"><div class="leader-avatar">H</div><div><span>YÖNETİM</span><h3>HabiL</h3></div><div class="leader-star">✦</div></article></div>
+   <h3 class="team-subtitle">Yönetim Ekibi</h3><div class="leaders-grid"><article class="leader-card"><div class="leader-avatar">K</div><div><span>YÖNETİM</span><h3>Kritos</h3></div><div class="leader-star">✦</div></article><article class="leader-card"><div class="leader-avatar">M</div><div><span>YÖNETİM</span><h3>MUSTAFA42</h3></div><div class="leader-star">✦</div></article><article class="leader-card"><div class="leader-avatar">P</div><div><span>YÖNETİM</span><h3>Parliament</h3></div><div class="leader-star">✦</div></article><article class="leader-card"><div class="leader-avatar">H</div><div><span>YÖNETİM</span><h3>Habil</h3></div><div class="leader-star">✦</div></article></div>
    <h3 class="team-subtitle">Kurucular</h3><div class="founder-grid"><div class="founder-card"><span>FOUNDER / 01</span><b>FIRATBEY</b><em>Steering Kurucusu</em></div><div class="founder-card"><span>FOUNDER / 02</span><b>ZOMBİ</b><em>Steering Kurucusu</em></div></div>
   </div></section>
   <section class="fb-section" id="galeri"><div class="fb-wrap"><div class="fb-section-head"><div class="fb-kicker">STEERING MOMENTS</div><h2>Sunucudan görüntüler</h2><p>Steering dünyasından ekran görüntüleri ve topluluk anları.</p></div><div class="fb-gallery gallery"><div class="fb-gallery-empty">Yönetim panelinden sunucu görselleri eklenebilir.</div></div></div></section>
@@ -576,7 +576,7 @@ $('#snowMode').addEventListener('change',e=>snowOn=e.target.value==='on');addEve
   gallery:[],
   productPrices:['2.000₺','1.350₺','1.000₺','50₺ – 1.500₺','CT Özel Paket','Sunucu Eklentisi'],
   prices:[['2.000₺','4.000₺','6.000₺'],['1.350₺','2.250₺','3.500₺'],['1.000₺','2.000₺','3.000₺']],
-  leaders:['Kritos','Parliament','MUSTAFA42','HabiL'],
+  leaders:['Kritos','MUSTAFA42','Parliament','Habil'],
   theme:'red'
  };
  let data;try{data={...defaults,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch(e){data={...defaults}}
@@ -595,7 +595,7 @@ $('#snowMode').addEventListener('change',e=>snowOn=e.target.value==='on');addEve
    const {data:row,error}=await authClient.from('site_content').select('content').eq('id',1).maybeSingle();
    if(error){console.warn('Supabase site_content read:',error.message);return false}
    if(row?.content){
-    data={...defaults,...row.content};
+    data={...defaults,...row.content,leaders:defaults.leaders.slice()};
     try{localStorage.setItem(storeKey,JSON.stringify(data))}catch(e){}
     return true;
    }
@@ -626,7 +626,7 @@ $('#snowMode').addEventListener('change',e=>snowOn=e.target.value==='on');addEve
  };
  const renderLeaders=()=>{
   const grid=document.querySelector('.leaders-grid');if(!grid)return;grid.innerHTML='';
-  data.leaders.forEach(name=>{const article=document.createElement('article');article.className='leader-card';const avatar=document.createElement('div');avatar.className='leader-avatar';avatar.textContent=(name.trim()[0]||'L').toUpperCase();const info=document.createElement('div');const role=document.createElement('span');role.textContent='KURUCU';const h=document.createElement('h3');h.textContent=name;info.append(role,h);const star=document.createElement('div');star.className='leader-star';star.textContent='✦';article.append(avatar,info,star);grid.append(article)});
+  data.leaders.forEach(name=>{const article=document.createElement('article');article.className='leader-card';const avatar=document.createElement('div');avatar.className='leader-avatar';avatar.textContent=(name.trim()[0]||'L').toUpperCase();const info=document.createElement('div');const role=document.createElement('span');role.textContent='YÖNETİM';const h=document.createElement('h3');h.textContent=name;info.append(role,h);const star=document.createElement('div');star.className='leader-star';star.textContent='✦';article.append(avatar,info,star);grid.append(article)});
   const input=document.getElementById('adminLeadersText');if(input)input.value=data.leaders.join('\n');
  };
  renderAnnouncements();renderGallery();renderPrices();renderLeaders();
